@@ -32,7 +32,7 @@ if [[ -e $input ]]; then
 elif [[ -n ${AOC_SESSION_COOKIE:-} ]]; then
   curl -fsS --cookie "session=$AOC_SESSION_COOKIE" \
     -A "aoc-2026 cmake template" \
-    "https://adventofcode.com/2024/day/$n/input" -o "$input"
+    "https://adventofcode.com/2026/day/$n/input" -o "$input"
   echo "downloaded inputs/day-$dd.txt"
 else
   touch "$input"

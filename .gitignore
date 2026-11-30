@@ -1,0 +1,6 @@
+build*/
+.cache/
+.env
+# AoC asks that puzzle inputs not be redistributed
+inputs/*
+!inputs/.gitkeep
