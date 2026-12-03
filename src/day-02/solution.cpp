@@ -6,7 +6,7 @@ using namespace aoc;
 
 constexpr std::string_view waypoints = "roygbv";
 
-int waypoint_dist(i32 dist_a, i32 dist_b) {
+i32 waypoint_dist(i32 dist_a, i32 dist_b) {
   return dist_b > dist_a ? (dist_b - dist_a) : (6 - dist_a + dist_b);
 }
 
@@ -32,7 +32,7 @@ std::string part2(std::string_view input) {
   auto ls = lines(input);
   i64 answer = 0;
 
-  std::map<char, int> waypoint_counts;
+  std::map<char, i32> waypoint_counts;
 
   for (char c : ls[0]) ++waypoint_counts[c];
 
