@@ -13,16 +13,19 @@ std::string part1(std::string_view input) {
     // we look for repeating patterns of length 1, 2...
     for (std::size_t i = 1; i < l.size(); ++i) {
       pattern.assign(i, '?');
-      bool valid = true; 
+      bool valid = true;
 
       for (std::size_t j = 0; j < l.size() && valid; ++j) {
-        if (l[j] == '?') continue; // ? characters can be anything
-        char& m = pattern[j % i];
-        if (m == '?') m = l[j];
-        else if (m != l[j]) valid = false; // pattern contradiction
+        if (l[j] == '?')
+          continue; // ? characters can be anything
+        char &m = pattern[j % i];
+        if (m == '?')
+          m = l[j];
+        else if (m != l[j])
+          valid = false; // pattern contradiction
       }
 
-      if (valid)  {
+      if (valid) {
         min_length = i;
         break;
       }
@@ -30,7 +33,6 @@ std::string part1(std::string_view input) {
 
     answer += min_length;
   }
-
 
   return std::to_string(answer);
 }
