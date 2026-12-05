@@ -46,4 +46,15 @@ inline i64 to_int(std::string_view s) {
   return v;
 }
 
+// Replace all instances of a substring with another substring
+inline std::string replace_all(std::string input, std::string_view s, std::string_view r) {
+  size_t pos = input.find(s);
+
+  while (pos != std::string::npos) {
+      input.replace(pos, s.size(), r);
+      pos = input.find(s, pos + r.size());
+  }
+  return input;
+}
+    
 } // namespace aoc
